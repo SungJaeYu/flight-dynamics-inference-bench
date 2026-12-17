@@ -1,54 +1,54 @@
 # Flight History Bench
 
-**항공기의 위치와 속도를 한 시점씩 관측하면, 5초 뒤 위치를 얼마나 정확히 예측할 수 있을까?**
+**How much can a flight path tell us about an aircraft's mass and forces?**
 
-A reproducible benchmark for five-second aircraft position forecasts. It contains simulated observations, three kinematic baselines and an isolated evaluation runner. All reported results come from numerical methods.
+At each observation, an estimator names the aircraft family and estimates its current mass, lift, engine thrust and drag. The simulator waits for the answer before revealing the next observation.
 
-[영상](Flight-History.mp4) · [60개 비행 리플레이](index.html) · [결과 표와 그래프](Flight-History.pdf) · [실험 방법](PROTOCOL.md) · [선행연구](REFERENCES.md)
+[Experiment report · PDF](docs/Flight-History-Bench.pdf) · [19-second demo](docs/replay.mp4) · [Interactive replay](index.html) · [Protocol](docs/PROTOCOL.md) · [한국어 요약](docs/README.ko.md)
 
-[<img alt="가속 후 감속하며 선회하는 항공기의 5초 후 위치 예측" src="Cover.png" width="410">](Flight-History.mp4)
+[![JSBSim results for 600 sessions. All four quantities were within 20% at least once in 9.2% of sessions and three times in a row in 7.2%.](docs/overview.png)](docs/Flight-History-Bench.pdf)
 
-`index.html`을 내려받아 브라우저로 열면 비행과 시점을 고를 수 있다. 원 안의 점은 수평 위치, 아래 막대는 고도까지 포함한 3차원 오차다. 영상은 120초 관측을 압축 재생한다.
+## What worked?
 
-## 5초 뒤 위치 오차
+In **55 of 600 sessions**, GPT-6.3 Astra estimated all four physical quantities within 20% at the same instant at least once. In **8 of 600**, it also named the correct aircraft family at that instant. Each session had 13 chances. At the final observation alone, all four estimates met the threshold in **21 of 600** sessions.
 
-기동 조합 30개와 JSBSim 30기종에서 각각 13번 예측했다. 세 방법에 동일한 위치와 속도, 동일한 잡음, 동일한 정답 시점을 적용했다.
+The figure covers 30 JSBSim aircraft models, one noisy path per model, four reasoning levels and five runs per condition. The [full study](docs/Flight-History-Bench.pdf) adds 30 analytical paths and controlled comparisons of history length, sensor inputs, weather and prompts. Across all experiments there were 621 conditions, 3,105 sessions and 24,165 estimates.
 
-| 방법 | 중앙값 | 90백분위 | 20 m 이내 |
-|---|---:|---:|---:|
-| CV · 등속 | 24.6 m | 77.0 m | 286/780 (36.7%) |
-| CA · 등가속 | 22.3 m | 56.5 m | 323/780 (41.4%) |
-| CT · 일정 선회율 | 19.7 m | 50.5 m | 395/780 (50.6%) |
+### Does a longer history help?
 
-선회가 반복되는 기동 조합에서 CT의 이점이 컸다. JSBSim만 보면 CT와 CV의 중앙값은 각각 19.04 m와 19.12 m였다. 기종별 한 번씩 모의한 결과라 실제 비행 전체에 적용하기 어렵다. [그룹별 결과](summary.csv)
+We held the final observation and the answer key fixed at 120 seconds. On the six JSBSim paths in the history experiment, most of the change in median mass error occurred by the third observation.
 
-## 과거를 얼마나 볼까?
+| Observations received | 1 | 3 | 7 | 13 |
+|---|---:|---:|---:|---:|
+| History span | 0 s | 20 s | 60 s | 120 s |
+| Median absolute percentage error | 49.5% | 38.8% | 38.9% | 38.8% |
+| Mass estimates within 20% | 8.3% | 17.5% | 24.2% | 19.2% |
 
-60개 비행 모두 120초에 예측을 끝내고 같은 125초 위치로 채점했다. 속도에 직선을 맞추는 별도 등가속 추정기에서 이력 길이만 바꿨다.
+Each column covers 120 sessions on the same six paths. A longer session also contains more of the model's previous answers. [History results](results/history_120.csv)
 
-| 관측 이력 | 현재만 | 10초 | 20초 | 40초 | 60초 | 90초 | 120초 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 관측 수 | 1 | 2 | 3 | 5 | 7 | 10 | 13 |
-| 중앙 오차 (m) | 28.7 | 26.8 | 33.6 | 46.5 | 79.3 | 128.4 | 185.4 |
+### Why can two masses fit the same path?
 
-오래된 관측에 같은 가중치를 주면 선회나 가감속 전환 전의 속도까지 하나의 직선에 맞추게 된다. 이 표는 해당 추정기의 한계를 보여준다. 다른 추정기의 적정 이력 길이는 별도로 확인해야 한다. [조건별 결과](history.csv)
+Multiplying mass and all forces by the same factor preserves acceleration. In the [analytical example](baseline.py), a 2,200 kg aircraft and a 3,300 kg aircraft follow the same track when the drag polar and thrust change accordingly. Velocity differences can still estimate **lift per unit mass** and **excess thrust per unit mass** under specific flight assumptions.
 
-## 질량과 힘
+## Try it offline
 
-궤적만으로는 질량과 힘의 절대 크기를 하나로 정하기 어렵다. 예를 들어 질량과 모든 힘을 1.5배로 바꿔도 같은 가속도를 얻는다. [계산 예제](forces.py)는 공기 밀도와 항공기 질량, 항력 계수를 알고 있다고 가정한 수평비행에서만 양력·추력·항력을 추정한다. [가정 및 식](PROTOCOL.md#질량과-힘)
+Download [index.html](https://raw.githubusercontent.com/SungJaeYu/flight-history-bench/main/index.html) and open the saved file in a browser. Change the maneuver, move through the track, or switch to the Astra tab to compare reasoning levels.
 
-## 재현
-
-Python 3.12에서 다음 명령으로 공개된 표를 다시 계산할 수 있다. 수치 계산에는 NumPy만 필요하다.
+With Python 3.12, the following commands use the standard library and make no network requests.
 
 ```bash
-python -m pip install numpy==2.3.5
-python kinematics.py
-python history.py
-python forces.py
-python build_demo.py
+python baseline.py
+python demo/build.py
+python experiment/runner.py
+python -m unittest discover -s tests -v
 ```
 
-시뮬레이터부터 재생성하거나 모의 서버로 격리를 검증하려면 [실험 방법](PROTOCOL.md)을 참고한다. 기본 명령은 유료 모델을 호출하지 않는다. 모델 평가 계획과 실행 코드를 포함하며 모델 성능은 보고하지 않는다.
+The first two commands regenerate the [numerical results](results/math_summary.csv) and replay. The third prints the workload. The last checks the data and published aggregates. [Rebuilding the simulations and running a new trial](docs/PROTOCOL.md#reproduction) require additional dependencies.
 
-SungJae Yu · v1.0.0 · [인용 정보](CITATION.cff) · [파일 검증](SHA256SUMS)
+## Scope and reproducibility
+
+- **Inputs** · [Aircraft and maneuvers](data/aircraft.csv), [conditions](data/plan.csv), [prompts](data/prompts.json), [observations](data/stimuli.csv) and [instantaneous reference values](data/reference.csv).
+- **Evaluation** · [CLI adapter](experiment/runner.py), [scoring](experiment/score_cli.py), [optional API adapter](experiment/isolated.py) and [aggregate tables](results/README.md). The report uses the CLI. Raw session transcripts and individual model responses are excluded.
+- **Limits** · The clock pauses during inference. These simulations do not measure wall-clock streaming performance. Repeated runs share the same paths and noise. A single path per aircraft cannot separate aircraft effects from maneuver effects.
+
+SungJae Yu · [Citation](CITATION.cff) · [Related work](docs/REFERENCES.md) · [Checksums](SHA256SUMS)

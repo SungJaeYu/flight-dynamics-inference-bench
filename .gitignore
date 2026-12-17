@@ -8,3 +8,9 @@ runs/
 *.jsonl
 preview*.png
 private/
+logs/
+checks/
+failed/
+*.transfer
+auth.json
+.env

@@ -93,7 +93,6 @@ if __name__ == "__main__":
             doc.write(file, encoding="utf-8")
         accepted = []
         arr = []
-        y = []
         fail = []
         states = []
         for k in range(30):
@@ -104,8 +103,7 @@ if __name__ == "__main__":
                 arr.append(
                     np.column_stack((x[i, 1:4], (x[i, 1:4] - x[i - 1, 1:4]) * 5))
                 )
-                y.append(np.r_[x[630, 1:4], x[0, 4], x[580:605, 5:8].mean(0)])
-                states.append(x[:631, :8])
+                states.append(x[:606, :8])
                 accepted.append(k)
                 print("PASS", k, check(x), flush=True)
             except Exception as e:
@@ -116,7 +114,6 @@ if __name__ == "__main__":
             Path(__file__).with_name("dynamic.npz"),
             idx=accepted,
             X=arr,
-            Y=y,
             history=states,
         )
         print("PASS TOTAL", len(accepted), fail)

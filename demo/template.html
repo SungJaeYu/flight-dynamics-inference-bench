@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight History Bench · Interactive figures</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#142f45;font:17px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1200px;margin:auto;padding:32px 52px}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{border-bottom:2px solid;padding-bottom:12px;letter-spacing:1.3px;font-size:14px;font-weight:700}button,select{border:1px solid #c3d1d9;border-radius:4px;background:#fff;color:inherit;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer;max-width:100%}button[aria-pressed=true]{border-color:#007369;color:white;background:#007369}h1{font:700 clamp(28px,4vw,46px)/1.2 Georgia,serif;letter-spacing:-.8px;margin:24px 0 6px}p{margin:6px 0;color:#456074}h2{font-size:17px;margin:0;color:#193249}small{font-size:15px;color:#506779}article{display:grid;grid-template-columns:44% 1fr;gap:5%;margin:25px 0 10px}#map{max-width:100%;display:block}table{width:100%;border-collapse:collapse;margin:12px 0 8px}th,td{text-align:right;border-bottom:1px solid #cedbe2;padding:10px 3px}th{font-size:16px;color:#516372;border-top:1px solid}td{font-weight:600;font-size:20px}th:first-child,td:first-child{text-align:left}b,.a{color:#007369}.b{color:#b44918}svg{width:100%;font-family:system-ui,sans-serif}footer{margin-top:12px;border-top:1px solid #b6c8d2;padding-top:14px;color:#496074;font-size:14px}#tick{flex:1;accent-color:#007369;min-width:90px}#time{min-width:68px}#bars{margin-top:20px}.bar{display:grid;grid-template-columns:22% 1fr 22%;gap:2%;align-items:center;border-top:1px solid #d5e2e7;padding:12px 0;font-size:18px}.bar i{display:block;background:#007369;height:10px;margin:4px 0}.bar i+i{background:#bc5724}.bar strong{text-align:right}.bar span{font-weight:600}.controls{margin-top:20px}.movie .interactive{display:none}.movie main{padding-top:38px}.movie #heading{display:inline}#heading{display:none}.movie footer{position:absolute;bottom:32px;width:1096px}.movie .bar{padding:14px 0}.movie h1{margin-top:32px}.movie article{margin-top:36px}.movie #clock{display:block}#clock{display:none}.movie #method{margin-top:22px}.movie .intro{font-size:19px}
+@media(max-width:740px){main{padding:18px}article{display:block}#map{max-width:440px;margin:auto}.bar{font-size:13px;grid-template-columns:28% 1fr 24%}body{font-size:15px}td{font-size:16px}th,small{font-size:13px}header{font-size:12px}.bar i{height:7px}.row{gap:6px}#conditions{width:100%}button,select{font-size:14px}nav{gap:6px}}
+</style>
+<main>
+<header><b>FLIGHT HISTORY BENCH</b><span id="heading"></span><nav class="interactive"><button id="first">01 · Motion</button><button id="second">02 · Astra</button></nav></header>
+<section id="physics">
+<h1>One trajectory, two possible masses</h1>
+<p class="intro">Scale mass and all forces together. The aircraft follows the same path.</p>
+<div class="row controls interactive"><select aria-label="Speed profile" id="accel"></select><select aria-label="Turn per 24 seconds" id="turn"></select><button id="play">Play</button><input type="range" id="tick" aria-label="Observation" min="0" max="12" value="9"><b id="time"></b></div>
+<article>
+<div><div class="row"><h2>Observed track</h2><small>East / north · km</small></div><svg id="map" viewBox="0 0 460 385" aria-label="Horizontal measurements up to the selected time"></svg></div>
+<div><div class="row"><h2 id="motion"></h2><b id="clock"></b></div>
+<table><thead><tr><th>Assumed mass</th><th class="a">2,200 kg</th><th class="b">3,300 kg</th></tr></thead><tbody id="values"></tbody></table>
+<small>Estimated force · kN</small>
+<div id="method"><h2>Excess thrust per unit mass · N/kg</h2><svg viewBox="0 0 530 150" id="plot" aria-label="Estimated excess thrust per mass"></svg></div></div>
+</article>
+<footer><span>Analytical simulation · Coordinated level flight · Still air · Adjusted drag polar</span><b>10 s per observation</b></footer>
+</section>
+<section id="study" hidden>
+<h1>What could Astra infer?</h1>
+<div class="row"><p id="sub" class="intro"></p><select class="interactive" id="effort" aria-label="Reasoning effort"></select></div>
+<div class="row controls"><h2>Share of sessions meeting each criterion</h2><span><b>At least once</b> &nbsp; / &nbsp; <b class="b">Three in a row</b></span></div>
+<div id="bars"></div>
+<footer><span>Mass, lift, thrust and drag each have a 20% tolerance. Joint hits require the same observation.</span><b>0–120 s · 13 samples</b></footer>
+</section>
+</main>
+<script>
+const D=/*DATA*/, $=id=>document.getElementById(id)
+const speed=['Steady speed','Accelerate','Decelerate','Accelerate, then decelerate','Decelerate, then accelerate']
+const turns=['Straight','Right 15°','Right 30°','Right 60°','Right 90°','Alternating 45°']
+function fill(id,l,i){for(let t of l)$(id).add(new Option(t));$(id).selectedIndex=i}
+fill('accel',speed,3);fill('turn',turns,3);fill('effort',['All reasoning levels','low','medium','high','xhigh'],0)
+const ink='#16344b',teal='#007369',rust='#b44918'
+const line=(x,y,X,Y,col='#dce6eb',w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+col+'" stroke-width="'+w+'"/>'
+const label=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="#456074" font-size="15" text-anchor="'+anchor+'">'+t+'</text>'
+const dot=(x,y,c,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.8"/>'
+function render(){
+ const p=$('accel').selectedIndex,q=$('turn').selectedIndex,path=D.paths[6*p+q],i=+$('tick').value,f=path[i]
+ $('clock').textContent=$('time').textContent=f[0]+' s'
+ $('motion').textContent=speed[p]+' · '+turns[q]
+ const coords=path.map(a=>[a[1]/1000,a[2]/1000])
+ const bounds=d=>[Math.min(...coords.map(a=>a[d])),Math.max(...coords.map(a=>a[d]))]
+ let [l,r]=bounds(0),[b,t]=bounds(1),side=Math.ceil(Math.max(r-l,t-b)*1.2/2)*2
+ let x0=Math.round(((r+l)-side)*2)/4,y0=Math.round(((b+t)-side)*2)/4
+ let X=v=>73+v*320/side-x0*320/side,Y=v=>337-v*320/side+y0*320/side,s=''
+ for(let a=0;a<=4;a++){let z=a*side/4,x=X(x0+z),y=Y(y0+z)
+ s+=line(x,17,x,337)+line(73,y,393,y)+label(x,362,x0+z)+label(61,y+5,y0+z,'end')}
+ const pts=coords.slice(0,i+1).map(([x,y])=>[X(x),Y(y)])
+ let [x,y]=pts[i]
+ s+='<polyline fill="none" stroke="'+ink+'" stroke-width="3" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'
+ pts.forEach(([u,v],a)=>s+=dot(u,v,a===i?teal:ink,a===i?8:4.6))
+ if(i){let [u,v]=pts[i-1],ang=Math.atan2(y-v,x-u)*180/Math.PI
+ s+='<path fill="'+teal+'" stroke="white" stroke-width="1.5" transform="translate('+x+' '+y+')rotate('+ang+')" d="M16 0 L-10 -10 L-5 0 L-10 10 Z"/>'}
+ $('map').innerHTML=s
+ $('values').innerHTML=['Lift','Thrust','Drag'].map((v,k)=>'<tr><td>'+v+'</td><td class="a">'+(i?f[3+k].toFixed(2):'—')+'</td><td class="b">'+(i?f[6+k].toFixed(2):'—')+'</td></tr>').join('')
+ const px=t=>45+t*3.8,py=z=>66-z*64
+ s=''
+ for(let z of [-.75,0,.75])s+=line(45,py(z),501,py(z),z?'#dce6eb':'#9cb2c1')+label(38,py(z)+5,z,'end')
+ for(let a=0;a<=120;a+=30)s+=label(px(a),140,a+(a===120?' s':''))
+ for(let a=1;a<=i;a++){
+  let now=path[a],z=(now[4]-now[5])/2.2,u=px(now[0]),v=py(z)
+  if(a>1){let prev=path[a-1];s+=line(px(prev[0]),py((prev[4]-prev[5])/2.2),u,v,ink,2.5)}
+  s+=dot(u,v,teal,4.5)}
+ $('plot').innerHTML=s
+}
+function compare(){
+ let e=$('effort').selectedIndex?$('effort').value:'pooled',v=D.hits[e]
+ $('sub').textContent='30 JSBSim paths · '+v.mass[0]+' sessions · '+(e==='pooled'?'All reasoning levels':e)
+ $('bars').innerHTML=Object.entries({family:'Aircraft family',mass:'Mass',lift:'Lift',thrust:'Thrust',drag:'Drag',joint:'All four values',identified:'Family + all four'}).map(([k,t])=>{
+ let [n,a,b]=v[k],f=x=>(100*x/n).toFixed(1)+'%'
+ return '<div class="bar"><span>'+t+'</span><div style="background:#f3f6f7"><i style="width:'+f(a)+'"></i><i style="width:'+f(b)+'"></i></div><strong><b>'+f(a)+'</b> / <b class="b">'+f(b)+'</b></strong></div>'}).join('')
+}
+let timer
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function show(a){stop();$('physics').hidden=!a;$('study').hidden=a;$('first').setAttribute('aria-pressed',a);$('second').setAttribute('aria-pressed',!a);$('heading').textContent=a?'01   /   FLIGHT MECHANICS':'02   /   JOINT ACCURACY';render();compare()}
+$('first').onclick=()=>show(true);$('second').onclick=()=>show(false)
+$('tick').oninput=$('turn').onchange=$('accel').onchange=()=>{stop();render()}
+$('effort').onchange=compare
+$('play').onclick=()=>{if(timer)return stop();$('tick').value=0;render();$('play').textContent='Pause';timer=setInterval(()=>{$('tick').stepUp();render();if(+$('tick').value===12)stop()},950)}
+show(true)
+</script></html>

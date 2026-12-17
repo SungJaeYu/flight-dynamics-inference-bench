@@ -7,31 +7,9 @@ os.environ["JSBSIM_DEBUG"] = "0"
 import jsbsim
 import numpy as np
 
-CASES = [
-    ("Q7", "c172p", 0, 115),
-    ("N4", "c310", 1, 115),
-    ("K2", "737", 0, 230),
-    ("R8", "c172p", 1, 115),
-    ("V3", "737", 1, 230),
-    ("H5", "c310", 0, 115),
-]
 HERTZ = 120
 FORCE = 4.4482216152605
 LB_KG = 0.45359237
-POS = ["t_s", "east_m", "north_m", "up_m"]
-OUT = Path(__file__).resolve().parent.parent
-
-
-def prepare(root):
-    # Work only on temporary copies. Remove optional network and disk I/O.
-    shutil.copytree(Path(jsbsim.__file__).parent / "aircraft", root / "aircraft")
-    for name in {tc[1] for tc in CASES}:
-        path = root / "aircraft" / name / (name + ".xml")
-        doc = ET.parse(path)
-        for elt in list(doc.getroot()):
-            if elt.tag in ("input", "output"):
-                doc.getroot().remove(elt)
-        doc.write(path, encoding="utf-8")
 
 
 def initialize(root, name, heavy, kt, wind, alt, delta, pressure):
@@ -79,19 +57,6 @@ def xyz(f):
 
 
 IDS = "UZ CR YJ LW TR BE HF XO DS IV ZQ GH PN MA FB KX JV EH WS OA SC GU QN VW LT NQ RK DO ML AV BS ZG RX".split()
-SUITE = [
-    "기준 수평비행",
-    "추가 적재",
-    "상승",
-    "강하",
-    "우선회",
-    "맞바람",
-    "뒷바람",
-    "돌풍",
-    "고고도",
-    "고온·저기압",
-    "저온·고기압",
-]
 FLEET = ["c172p", "c310", "737"]
 NAMES = ["Cessna 172P", "Cessna 310", "Boeing 737"]
 
