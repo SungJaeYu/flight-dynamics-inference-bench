@@ -1,0 +1,31 @@
+id,aircraft,maneuver
+30,Cessna 172P,Right turn
+31,Cessna 310,Gust
+32,Boeing 737,Climb
+33,F-16A,Steep right turn
+34,F-15,Pull-up
+35,F-4N,Steep left turn
+36,T-38,Bank reversal
+37,A-4,Pull-up
+38,F-80C,Steep right turn
+39,F-104C,Steep left turn
+40,T-37,Right turn
+41,Boeing 787-8,Climb
+42,Airbus A320,Left turn
+43,Boeing 747-400,Gust
+44,Boeing 314,Pitch doublet
+45,Sopwith Camel,Climb
+46,DHC-6,Gust
+47,Piper J-3 Cub,Gust
+48,MD-11,Right turn
+49,OV-10,Descent
+50,Short S.23,Gust
+51,Cessna 182,Left turn
+52,Global 5000,Descent
+53,Piper PA-28,Pitch doublet
+54,T-6 Texan II,Right turn
+55,L-17 Navion,Gust
+56,Fokker Dr.I,Gust
+57,Fokker 100,Climb
+58,Boeing B-17G,Climb
+59,Concorde,Gust

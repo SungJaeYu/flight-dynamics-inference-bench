@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.npz
+.venv/
+.env*
+frames/
+runs/
+*.jsonl
+preview*.png
+private/
