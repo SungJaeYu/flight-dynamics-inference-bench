@@ -1,6 +1,6 @@
 # Experiment protocol
 
-[Overview](../README.md) · [Report](Flight-History-Bench.pdf) · [Data tables](../results/README.md)
+[Overview](../README.md) · [Report](Flight-Dynamics-Inference-Bench.pdf) · [Data tables](../results/README.md)
 
 ## Task and clock
 

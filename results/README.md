@@ -1,6 +1,6 @@
 # Reading the tables
 
-[Report](../docs/Flight-History-Bench.pdf) · [Definitions](../docs/PROTOCOL.md) · [Overview](../README.md)
+[Report](../docs/Flight-Dynamics-Inference-Bench.pdf) · [Definitions](../docs/PROTOCOL.md) · [Overview](../README.md)
 
 | File | Unit of analysis |
 |---|---|

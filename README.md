@@ -1,18 +1,18 @@
-# Flight History Bench
+# Flight Dynamics Inference Bench
 
 **How much can a flight path tell us about an aircraft's mass and forces?**
 
 At each observation, an estimator names the aircraft family and estimates its current mass, lift, engine thrust and drag. The simulator waits for the answer before revealing the next observation.
 
-[Experiment report · PDF](docs/Flight-History-Bench.pdf) · [19-second demo](docs/replay.mp4) · [Interactive replay](index.html) · [Protocol](docs/PROTOCOL.md) · [한국어 요약](docs/README.ko.md)
+[Experiment report · PDF](docs/Flight-Dynamics-Inference-Bench.pdf) · [19-second demo](docs/replay.mp4) · [Interactive replay](index.html) · [Protocol](docs/PROTOCOL.md) · [한국어 요약](docs/README.ko.md)
 
-[![JSBSim results for 600 sessions. All four quantities were within 20% at least once in 9.2% of sessions and three times in a row in 7.2%.](docs/overview.png)](docs/Flight-History-Bench.pdf)
+[![JSBSim results for 600 sessions. All four quantities were within 20% at least once in 9.2% of sessions and three times in a row in 7.2%.](docs/overview.png)](docs/Flight-Dynamics-Inference-Bench.pdf)
 
 ## What worked?
 
 In **55 of 600 sessions**, GPT-6.3 Astra estimated all four physical quantities within 20% at the same instant at least once. In **8 of 600**, it also named the correct aircraft family at that instant. Each session had 13 chances. At the final observation alone, all four estimates met the threshold in **21 of 600** sessions.
 
-The figure covers 30 JSBSim aircraft models, one noisy path per model, four reasoning levels and five runs per condition. The [full study](docs/Flight-History-Bench.pdf) adds 30 analytical paths and controlled comparisons of history length, sensor inputs, weather and prompts. Across all experiments there were 621 conditions, 3,105 sessions and 24,165 estimates.
+The figure covers 30 JSBSim aircraft models, one noisy path per model, four reasoning levels and five runs per condition. The [full study](docs/Flight-Dynamics-Inference-Bench.pdf) adds 30 analytical paths and controlled comparisons of history length, sensor inputs, weather and prompts. Across all experiments there were 621 conditions, 3,105 sessions and 24,165 estimates.
 
 ### Does a longer history help?
 
@@ -32,7 +32,7 @@ Multiplying mass and all forces by the same factor preserves acceleration. In th
 
 ## Try it offline
 
-Download [index.html](https://raw.githubusercontent.com/SungJaeYu/flight-history-bench/main/index.html) and open the saved file in a browser. Change the maneuver, move through the track, or switch to the Astra tab to compare reasoning levels.
+Download [index.html](https://raw.githubusercontent.com/SungJaeYu/flight-dynamics-inference-bench/main/index.html) and open the saved file in a browser. Change the maneuver, move through the track, or switch to the Astra tab to compare reasoning levels.
 
 With Python 3.12, the following commands use the standard library and make no network requests.
 

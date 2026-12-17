@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "Please cite this project and state the commit and experimental group."
-title: "Flight History Bench"
+title: "Flight Dynamics Inference Bench"
 type: software
 authors:
   - family-names: "Yu"
     given-names: "SungJae"
 version: 2.0.0
 date-released: 2026-12-17
-repository-code: "https://github.com/SungJaeYu/flight-history-bench"
+repository-code: "https://github.com/SungJaeYu/flight-dynamics-inference-bench"
 keywords:
   - aircraft mass estimation
   - flight dynamics
