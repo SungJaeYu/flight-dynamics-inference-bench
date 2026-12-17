@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this project and state the commit and experimental group."
 title: "Flight Dynamics Inference Bench"
 type: software
+license: MIT
 authors:
   - family-names: "Yu"
     given-names: "SungJae"

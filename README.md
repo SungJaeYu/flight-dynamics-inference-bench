@@ -76,4 +76,8 @@ The first two commands regenerate the [numerical results](results/math_summary.c
 - **Evaluation** · [CLI adapter](experiment/runner.py), [scoring](experiment/score_cli.py), [optional API adapter](experiment/isolated.py) and [aggregate tables](results/README.md). The report uses the CLI. We publish aggregate model results. Raw transcripts and individual replies are excluded, so readers can reproduce the numerical baseline and check the tables but cannot rescore the original model answers.
 - **Limits** · The clock pauses during inference. These simulations do not measure wall-clock streaming performance. Repeated runs share the same paths and noise. A single path per aircraft cannot separate aircraft effects from maneuver effects.
 
+## License
+
+The [MIT License](LICENSE) covers the original source code and documentation written for this project. It excludes demo videos, raw experimental data and model outputs. Third-party libraries, models and other third-party materials remain subject to their respective licenses.
+
 SungJae Yu · [Citation](CITATION.cff) · [Related work](docs/REFERENCES.md) · [Checksums](SHA256SUMS)
