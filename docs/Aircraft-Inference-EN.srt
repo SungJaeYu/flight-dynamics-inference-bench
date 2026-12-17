@@ -1,0 +1,92 @@
+1
+00:00:00,320 --> 00:00:04,000
+Can you tell how heavy an aircraft is from its flight path?
+
+2
+00:00:04,160 --> 00:00:07,520
+Here, two different masses follow the same turn.
+
+3
+00:00:07,600 --> 00:00:10,040
+Scale up the forces and the mass together,
+
+4
+00:00:10,040 --> 00:00:12,360
+and acceleration stays the same.
+
+5
+00:00:12,560 --> 00:00:14,680
+I gave Astra noisy position and
+
+6
+00:00:14,840 --> 00:00:17,840
+velocity readings from thirty simulated flights.
+
+7
+00:00:17,920 --> 00:00:20,640
+In six hundred sessions, only eight got the
+
+8
+00:00:20,640 --> 00:00:24,440
+aircraft family and all four physical estimates right together.
+
+9
+00:00:24,800 --> 00:00:27,960
+Then I changed what the model saw in a separate test.
+
+10
+00:00:28,240 --> 00:00:31,960
+Adding physics instructions alone still left large errors.
+
+11
+00:00:32,080 --> 00:00:34,440
+With numerical position and velocity,
+
+12
+00:00:34,520 --> 00:00:37,560
+average mass error fell to sixty-six percent.
+
+13
+00:00:37,600 --> 00:00:39,120
+Naming the aircraft model brought
+
+14
+00:00:39,120 --> 00:00:41,520
+it down to about twenty-two percent.
+
+15
+00:00:41,520 --> 00:00:44,520
+That last improvement came with extra information.
+
+16
+00:00:45,320 --> 00:00:47,200
+Would a longer flight history help?
+
+17
+00:00:47,640 --> 00:00:50,160
+I held the final observation fixed and
+
+18
+00:00:50,240 --> 00:00:52,760
+changed how much history Astra could see.
+
+19
+00:00:52,920 --> 00:00:57,120
+With one observation, the median mass error was about fifty percent.
+
+20
+00:00:57,240 --> 00:01:00,480
+With three, it fell to thirty-nine percent.
+
+21
+00:01:00,480 --> 00:01:03,240
+Ten more readings barely changed that median.
+
+22
+00:01:03,400 --> 00:01:06,120
+In this test, knowing what kind of aircraft was
+
+23
+00:01:06,120 --> 00:01:10,160
+flying gave us information that motion alone could not provide.
+

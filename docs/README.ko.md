@@ -1,6 +1,6 @@
 # Flight Dynamics Inference Bench
 
-[English](../README.md) · [실험 보고서](Flight-Dynamics-Inference-Bench.pdf) · [19초 영상](replay.mp4) · [실험 방법](PROTOCOL.md)
+[English](../README.md) · [실험 보고서](Flight-Dynamics-Inference-Bench.pdf) · [**영어 해설 영상 · 1분 11초**](Aircraft-Inference-EN.mp4) · [영문 자막](Aircraft-Inference-EN.srt) · [기존 19초 영상](replay.mp4) · [실험 방법](PROTOCOL.md)
 
 궤적을 한 시점씩 보여 주면 항공기 기종군과 현재 질량·양력·총추력·항력을 얼마나 정확하게 추정할 수 있을까? 매번 답을 저장한 뒤에 다음 관측 한 건을 공개했다. 모델 응답 중에는 모의 시계가 멈춘다.
 

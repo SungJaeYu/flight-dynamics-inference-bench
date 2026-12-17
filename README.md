@@ -4,7 +4,7 @@
 
 At each observation, an estimator names the aircraft family and estimates its current mass, lift, engine thrust and drag. The simulator waits for the answer before revealing the next observation.
 
-[Experiment report · PDF](docs/Flight-Dynamics-Inference-Bench.pdf) · [19-second demo](docs/replay.mp4) · [Interactive replay](index.html) · [Protocol](docs/PROTOCOL.md) · [한국어 요약](docs/README.ko.md)
+[Experiment report · PDF](docs/Flight-Dynamics-Inference-Bench.pdf) · [**Watch the narrated demo · 1:11**](docs/Aircraft-Inference-EN.mp4) · [English subtitles](docs/Aircraft-Inference-EN.srt) · [Original 19-second clip](docs/replay.mp4) · [Interactive replay](index.html) · [Protocol](docs/PROTOCOL.md) · [한국어 요약](docs/README.ko.md)
 
 [![JSBSim results for 600 sessions. All four quantities were within 20% at least once in 9.2% of sessions and three times in a row in 7.2%.](docs/overview.png)](docs/Flight-Dynamics-Inference-Bench.pdf)
 
