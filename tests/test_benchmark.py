@@ -74,11 +74,15 @@ class Benchmark(unittest.TestCase):
             and x["method"] == "pooled"
             and x["tolerance_pct"] == "20"
         }
-        self.assertEqual(
-            [int(main["joint"][k]) for k in ("n", "first_n", "confirmed_n")],
-            [600, 55, 43],
-        )
-        self.assertEqual(int(main["identified"]["first_n"]), 8)
+        for metric, expected in {
+            "mass": (108, 70, 101),
+            "joint": (55, 43, 21),
+            "identified": (8, 6, 2),
+        }.items():
+            r = main[metric]
+            self.assertEqual(int(r["n"]), 600)
+            self.assertEqual((int(r["first_n"]), int(r["confirmed_n"])), expected[:2])
+            self.assertAlmostEqual(float(r["last_pct"]) * 6, expected[2])
         history = [
             x
             for x in rows("results/history_120.csv")
@@ -90,6 +94,30 @@ class Benchmark(unittest.TestCase):
             [round(float(x["median"]), 1) for x in history], [49.5, 38.8, 38.9, 38.8]
         )
         self.assertTrue(all(int(x["n"]) == 120 for x in history))
+
+    def test_input_comparisons(self):
+        arms = {
+            x["arm"]: x for x in rows("results/input_distribution.csv")
+            if x["panel"] == "Prompt_6" and x["metric"] == "mass_ape_pct"
+        }
+        self.assertEqual(set(arms), set("ABCDEF"))
+        for arm, mean, median in zip(
+            "ABCDEF", [1429.1, 901.2, 66.0, 85.8, 22.1, 21.2],
+            [51.5, 37.1, 26.6, 38.9, 19.9, 16.8], strict=True
+        ):
+            r = arms[arm]
+            self.assertEqual((int(r["paths"]), int(r["n"])), (6, 150))
+            self.assertEqual(round(float(r["mean"]), 1), mean)
+            self.assertEqual(round(float(r["median"]), 1), median)
+        force = {r["method"]: r for r in rows("results/specific_force.csv")}
+        for method, n, lift, excess in [
+            ("kinematics", 360, 0.186, 0.137), ("pooled", 7200, 0.145, 0.106)
+        ]:
+            r = force[method]
+            self.assertEqual(int(r["unique_observations"]), 360)
+            self.assertEqual(int(r["n"]), n)
+            self.assertEqual(round(float(r["lift_over_mass_mae_N_kg"]), 3), lift)
+            self.assertEqual(round(float(r["excess_over_mass_mae_N_kg"]), 3), excess)
 
     def test_reset_inputs(self):
         main = {
